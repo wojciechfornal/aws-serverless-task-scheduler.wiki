@@ -21,7 +21,13 @@ curl --location --request POST 'http://localhost:3000/tasks' \
 Expected output
 
 ```json
-{"id":"01a19ff2-62b5-7b6b-abec-6896cff55172","title":"New task title","remindAt":"2026-11-10T18:00:00.000Z","completed":false,"description":""}
+{
+    "id": "01a19ff2-62b5-7b6b-abec-6896cff55172",
+    "title": "New task title",
+    "remindAt": "2026-11-10T18:00:00.000Z",
+    "completed": false,
+    "description": ""
+}
 ```
 
 ## Failure scenarios
