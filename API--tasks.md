@@ -1,10 +1,17 @@
 # POST Create a task
 
 ```shell
-curl --header "Content-Type: application/json" \
---request POST \
---data '{"title":"New task title","description":"", "remindAt": "2026-11-10T18:00:00.000Z"}' \
-http://localhost:3000/tasks
+curl --location --request POST 'http://localhost:3000/tasks' \
+--header 'User-Agent: Apidog/1.0.0 (https://apidog.com)' \
+--header 'Content-Type: application/json' \
+--header 'Accept: */*' \
+--header 'Host: localhost:3000' \
+--header 'Connection: keep-alive' \
+--data-raw '{
+    "title": "New task title",
+    "description": "",
+    "remindAt": "2026-11-10T18:00:00.000Z"
+}'
 ```
 
 Expected output
