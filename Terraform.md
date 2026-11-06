@@ -1,3 +1,5 @@
+Things must be set up correctly in AWS in order to use this way of authorization.
+
 Terraform is authorized to perform operations on my AWS account with the use of SSO.
 
 I have profile and credentials configured in default locations:
@@ -20,4 +22,18 @@ sso_registration_scopes = sso:account:access
 
 `~/.aws/credentials`
 
-Not used
+```ini
+Not used in this case
+```
+
+To authorize Terraform I am calling AWS SSO login and follow instructions:
+
+```shell
+aws sso login --profile terraform-admin-sandbox
+```
+
+To confirm the identity is correct use:
+
+```shell
+aws sts get-caller-identity --profile terraform-admin-sandbox
+```
