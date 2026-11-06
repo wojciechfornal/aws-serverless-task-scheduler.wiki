@@ -1,6 +1,11 @@
 # POST Create a task
 
-## Successful scenario - valid task data with future date
+## Success scenarios
+
+### Standard success
+
+> [!IMPORTANT]
+> Set `remindAt` to some future date and follow the format `2026-11-10T18:00:00.000Z`
 
 ```shell
 curl --location --request POST 'http://localhost:3000/tasks' \
@@ -21,3 +26,9 @@ Expected output
 ```text
 {"id":"01a19ff2-62b5-7b6b-abec-6896cff55172","title":"New task title","remindAt":"2026-11-10T18:00:00.000Z","completed":false,"description":""}
 ```
+
+---
+
+## TODO
+
+- [ ] Mention other accepted reminder date and time formats
