@@ -18,6 +18,8 @@ I have created S3 bucket for Terraform to store the infrastructure state in. Her
 
 I also enforce resource tagging, for example I always tag resources to know which project they belong to. In thos case it is `project:aws-serverless-task-scheduler`.
 
+# Authorizing Terraform
+
 Terraform is authorized to perform operations on my AWS account with the use of SSO.
 
 I have profile and credentials configured in default locations:
