@@ -1,7 +1,7 @@
 # GET Check health
 
 ```shell
-curl -i http://localhost:3000/health
+curl --location --request GET 'http://localhost:3000/health'
 ```
 
 Expected output
