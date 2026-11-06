@@ -24,7 +24,39 @@ Expected output
 {"id":"01a19ff2-62b5-7b6b-abec-6896cff55172","title":"New task title","remindAt":"2026-11-10T18:00:00.000Z","completed":false,"description":""}
 ```
 
-## GET All tasks
+## Failure scenarios
+
+### Past reminder
+
+```shell
+curl --location --request POST 'http://localhost:3000/tasks' \
+--header 'Content-Type: application/json' \
+--header 'Accept: */*' \
+--data-raw '{
+    "title": "New task title",
+    "description": "",
+    "remindAt": "2026-01-10T18:00:00.000Z"
+}'
+```
+
+Expected output
+
+```json
+{
+    "requestId": "req-3",
+    "status": 400,
+    "title": "Invalid task input",
+    "errors": [
+        {
+            "code": "FIELD_INVALID_VALUE",
+            "field": "remindAt",
+            "message": "Choose a future reminder time."
+        }
+    ]
+}
+```
+
+GET All tasks
 
 ```shell
 curl --location 'http://localhost:3000/tasks'
