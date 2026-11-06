@@ -1,5 +1,23 @@
 Things must be set up correctly in AWS in order to use this way of authorization.
 
+# Prerequisites
+
+- Terraform CLI (mine was v1.15.5)
+- AWS CLI (mine was 2.17.32)
+- AWS account with associated credentials
+
+# Backend
+
+I have created S3 bucket for Terraform to store the infrastructure state in. Here are some key facts about the S3 bucket:
+
+- **Bucket type**: General purpose
+- **Bucket namespace**: Account Regional namespace
+- **Object Ownership**: ACLs disabled
+- **Block all public access**
+- **Bucket Versioning**: Enable
+
+I also enforce resource tagging, for example I always tag resources to know which project they belong to. In thos case it is `project:aws-serverless-task-scheduler`.
+
 Terraform is authorized to perform operations on my AWS account with the use of SSO.
 
 I have profile and credentials configured in default locations:
