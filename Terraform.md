@@ -45,6 +45,11 @@ sso_registration_scopes = sso:account:access
 ```ini
 Not used in this case
 ```
+To let Terraform know which profile to use I set `AWS_PROFILE` environment variable.
+
+```shell
+export AWS_PROFILE=terraform-admin-sandbox
+```
 
 To authorize Terraform I am calling AWS SSO login and follow instructions:
 
@@ -56,4 +61,12 @@ To confirm the identity is correct use:
 
 ```shell
 aws sts get-caller-identity --profile terraform-admin-sandbox
+```
+
+# Workflow
+
+I tun Terraform either from environment root or from project root. When run from project root we need to let Terraform know the directory with configuration files.
+
+```shell
+terraform -chdir=infra/terraform/environments/sandbox init
 ```
