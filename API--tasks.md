@@ -9,11 +9,8 @@
 
 ```shell
 curl --location --request POST 'http://localhost:3000/tasks' \
---header 'User-Agent: Apidog/1.0.0 (https://apidog.com)' \
 --header 'Content-Type: application/json' \
 --header 'Accept: */*' \
---header 'Host: localhost:3000' \
---header 'Connection: keep-alive' \
 --data-raw '{
     "title": "New task title",
     "description": "",
@@ -23,8 +20,45 @@ curl --location --request POST 'http://localhost:3000/tasks' \
 
 Expected output
 
-```text
+```json
 {"id":"01a19ff2-62b5-7b6b-abec-6896cff55172","title":"New task title","remindAt":"2026-11-10T18:00:00.000Z","completed":false,"description":""}
+```
+
+## GET All tasks
+
+```shell
+curl --location 'http://localhost:3000/tasks'
+```
+
+Expected output when there are no tasks
+
+```json
+[]
+```
+
+Expected output when there are some tasks
+
+```json
+[
+    {
+        "id": "46ed0dcf-aa2f-4536-9212-b44661b6769c",
+        "title": "New task title",
+        "remindAt": "2026-11-10T18:00:00.000Z",
+        "completed": false
+    },
+    {
+        "id": "d1f3b14d-d050-4287-830a-b68232acaab0",
+        "title": "New task title",
+        "remindAt": "2026-11-10T18:00:00.000Z",
+        "completed": false
+    },
+    {
+        "id": "117165eb-34cc-4db6-ab27-e664b4344947",
+        "title": "New task title",
+        "remindAt": "2026-11-10T18:00:00.000Z",
+        "completed": false
+    }
+]
 ```
 
 ---
