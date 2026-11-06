@@ -2,7 +2,7 @@ Things must be set up correctly in AWS in order to use this way of authorization
 
 # Prerequisites
 
-- Terraform CLI (mine was v1.15.5)
+- Terraform CLI (I have updated mine to 1.17.1, I use `tfenv`)
 - AWS CLI (mine was 2.17.32)
 - AWS account with associated credentials
 
